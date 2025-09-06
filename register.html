@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Register</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+  <!-- Custom Styles -->
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: url('/abstract-digital-grid-black-background.jpg') no-repeat center center/cover;
+  
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f1f1f1;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .register-box {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(20, 20, 20, 0.6); /* dark transparent */
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px); /* glass effect */
+    }
+    .register-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+    label {
+      color: #ddd;
+      font-weight: 500;
+    }
+    .form-control {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .form-control:focus {
+      background: rgba(255,255,255,0.15);
+      border-color: #0d6efd;
+      box-shadow: none;
+      color: #fff;
+    }
+    .btn-primary {
+      background: #0d6efd;
+      border: none;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: #0b5ed7;
+    }
+    .text-center p, 
+    .text-center a {
+      color: #bbb;
+    }
+    .text-center a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="register-box">
+    <h2>Register Here</h2>
+
+    <!-- Step 1: Registration Form -->
+    <form id="registerStep">
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="fname">First Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="fname" name="fname" required>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="lname">Last Name <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="lname" name="lname" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email <span class="text-danger">*</span></label>
+        <input type="email" class="form-control" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="username" name="username" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <label for="password">Password <span class="text-danger">*</span></label>
+          <input type="password" class="form-control" id="password" name="password" required>
+        </div>
+        <div class="form-group col-md-6">
+          <label for="confirm_password">Confirm Password <span class="text-danger">*</span></label>
+          <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" onclick="sendOTP()">Register</button>
+
+      <div class="text-center mt-3">
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+      </div>
+    </form>
+
+    <!-- Step 2: OTP Verification -->
+    <div id="otpStep" class="hidden">
+      <p class="text-center">Enter the 6-digit OTP sent to your email/phone</p>
+      <div class="form-group">
+        <label for="otpInput">OTP Code</label>
+        <input type="text" class="form-control" id="otpInput" placeholder="Enter OTP">
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="verifyOTP()">Verify OTP</button>
+    </div>
+
+    <!-- Step 3: Success -->
+    <div id="successStep" class="hidden text-center">
+      <h4>✅ Registration Successful!</h4>
+      <p>You can now log in with your account.</p>
+      <a href="login.html"><button class="btn btn-primary">Go to Login</button></a>
+    </div>
+  </div>
+
+  <script>
+    let generatedOTP = "";
+
+    function sendOTP() {
+      // Check password confirmation
+      const pass = document.getElementById("password").value;
+      const confirmPass = document.getElementById("confirm_password").value;
+
+      if (pass !== confirmPass) {
+        alert("❌ Passwords do not match!");
+        return;
+      }
+
+      generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+      alert("Your OTP is: " + generatedOTP); // simulate sending OTP
+
+      document.getElementById("registerStep").classList.add("hidden");
+      document.getElementById("otpStep").classList.remove("hidden");
+    }
+
+    function verifyOTP() {
+      const userOTP = document.getElementById("otpInput").value;
+      if (userOTP === generatedOTP) {
+        document.getElementById("otpStep").classList.add("hidden");
+        document.getElementById("successStep").classList.remove("hidden");
+      } else {
+        alert("❌ Incorrect OTP. Try again.");
+      }
+    }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

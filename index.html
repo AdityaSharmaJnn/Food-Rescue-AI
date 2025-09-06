@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FoodRescue AI — Smart Food Waste Reduction</title>
+  <link rel="stylesheet" href="/Style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" 
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" 
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <style>
+/* ✅ Header background with image */
+header.site-header {
+  background: url('/mm.jpg') no-repeat center center/cover;
+  position: relative;
+  z-index: 1000;
+  color: white;
+}
+
+/* ✅ Dark overlay for better text readability */
+header.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5); /* semi-transparent overlay */
+  z-index: -1;
+}
+
+header.site-header a,
+header.site-header span {
+  color: white;
+}
+</style>
+
+<style>
+/* ✅ Apply background only to hero section */
+section#hero {
+  background: url('/ccc.jpg') no-repeat center center/cover;
+  position: relative;
+  color: white;
+}
+
+/* ✅ Add a dark overlay for readability */
+section#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 0;
+}
+
+/* ✅ Make sure hero content is above overlay */
+section#hero .container {
+  position: relative;
+  z-index: 1;
+}
+</style>
+
+</head>
+<!-- Cookie Consent Banner -->
+<div id="cookie-consent" class="cookie-banner">
+  <p>
+    🍪 This website uses cookies to enhance your browsing experience and improve our services. 
+    <a href="privacy.html" style="color: #25D366; text-decoration: underline;">Learn more</a>.
+  </p>
+  <button id="acceptCookies">Accept</button>
+  <button id="declineCookies">Decline</button>
+</div>
+
+<style>
+  
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #222;
+  color: #fff;
+  padding: 15px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  z-index: 1000;
+}
+.cookie-banner button {
+  background: #25D366;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.cookie-banner button:hover {
+  background: #20b955;
+}
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const banner = document.getElementById("cookie-consent");
+    const acceptBtn = document.getElementById("acceptCookies");
+    const declineBtn = document.getElementById("declineCookies");
+
+    // Check if user already made a choice
+    if (localStorage.getItem("cookieConsent")) {
+      banner.style.display = "none";
+    }
+
+    acceptBtn.addEventListener("click", () => {
+      localStorage.setItem("cookieConsent", "accepted");
+      banner.style.display = "none";
+    });
+
+    declineBtn.addEventListener("click", () => {
+      localStorage.setItem("cookieConsent", "declined");
+      banner.style.display = "none";
+    });
+  });
+</script>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+       <i style="height: 2%; width: 20px;" class="fa-solid fa-bowl-food"></i>
+          <path d="M12 2c0 0-4 4-4 8a4 4 0 008 0c0-4-4-8-4-8z" fill="currentColor"/>
+        </svg>
+        <span>FoodRescue</span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a href="/#features">Features</a>
+        <a href="/#impact">Impact</a>
+        <a href="/#how">How it works</a>
+      </nav>
+      <div class="header-actions">
+        <a class="link-btn" href="login.html">Login</a>
+        <a class="cta" href="register.html">Register</a>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌓</button>
+        <button id="mobileToggle" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Now launching MVP pilot</span>
+          <h1>AI that rescues surplus food before it becomes waste</h1>
+          <p class="lede">FoodRescue AI predicts surplus, matches donors with recipients, and optimizes routes to move food quickly and safely—reducing waste and emissions.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#cta">Get Started</a>
+          </div>
+          <ul class="hero-stats">
+            <li><svg class="mini" viewBox="0 0 24 24"><path d="M12 2v20"/></svg>8–10% GHG from food waste</li>
+            <li><svg class="mini" viewBox="0 0 24 24"><path d="M12 2l6 6-6 6-6-6z"/></svg>Priority routing for perishables</li>
+          </ul>
+        </div>
+        <aside class="hero-cards" aria-hidden>
+          <div class="card-grid">
+            <div class="mini-card">
+              <strong>Predictive Analytics</strong>
+              <p>Weather + events + sales → surplus forecast</p>
+            </div>
+            <div class="mini-card">
+              <strong>Geolocation Matching</strong>
+              <p>Donors auto-paired within radius</p>
+            </div>
+            <div class="mini-card">
+              <strong>Route Optimization</strong>
+              <p>Capacity-aware pickup & delivery</p>
+            </div>
+            <div class="mini-card">
+              <strong>Impact Tracking</strong>
+              <p>CO₂, meals, value saved in real-time</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="container section">
+      <div class="section-head">
+        <h2>Built for real-world impact</h2>
+        <p>An intelligent stack that predicts surplus, automates matching, and moves food fast.</p>
+      </div>
+      <div class="grid features-grid">
+        <article class="feature-card">
+          <h3>Predictive Analytics Engine</h3>
+          <p>Daily surplus forecasts with confidence intervals using time-series, regression, and anomaly detection across sales, weather, events, and supply data.</p>
+          <ul class="bullets"><li>Category-level predictions</li><li>Weather-adjusted demand</li><li>Seasonality &amp; holiday effects</li></ul>
+        </article>
+        <article class="feature-card">
+          <h3>Geolocation Matching System</h3>
+          <p>Real-time matching of donors and recipients with distance, capacity, dietary, and allergen constraints in multiple languages.</p>
+          <ul class="bullets"><li>Radius-based pairing</li><li>Perishable priority</li><li>Dietary &amp; allergen matching</li></ul>
+        </article>
+        <article class="feature-card">
+          <h3>Logistics Optimization</h3>
+          <p>Multi-stop route planning with vehicle capacity, driver scheduling, traffic, weather, and cold-chain considerations.</p>
+          <ul class="bullets"><li>Delivery service APIs</li><li>Volunteer coordination</li><li>Sensor-based monitoring</li></ul>
+        </article>
+        <article class="feature-card">
+          <h3>Impact Tracking Dashboard</h3>
+          <p>Live metrics for pounds rescued, CO₂ prevented, meals provided, value saved, and geographic coverage.</p>
+          <ul class="bullets"><li>Exportable reports</li><li>Goal tracking</li><li>Partner analytics</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="section muted">
+      <div class="container grid how-grid">
+        <div class="how-step">
+          <div class="step-num">01</div>
+          <h4>Connect data</h4>
+          <p>POS and inventory, deliveries, events, and weather</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">02</div>
+          <h4>Predict surplus</h4>
+          <p>Daily forecasts with confidence intervals</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">03</div>
+          <h4>Match &amp; route</h4>
+          <p>Auto-pair donors and recipients and optimize pickups</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">04</div>
+          <h4>Track impact</h4>
+          <p>CO₂ prevented, meals provided, and value saved</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact" class="container section">
+      <div class="impact-grid">
+        <div>
+          <h2>Measure what matters</h2>
+          <p class="muted">Transparent metrics drive continuous improvement and community trust.</p>
+          <div class="metrics-grid">
+            <div class="metric"><div class="big">40%</div><div class="small">Food waste reduction target</div></div>
+            <div class="metric"><div class="big">100,000+</div><div class="small">Meals in year one</div></div>
+            <div class="metric"><div class="big">500+ tons</div><div class="small">CO₂ prevented annually</div></div>
+            <div class="metric"><div class="big">500+</div><div class="small">Businesses onboarded</div></div>
+          </div>
+        </div>
+        <div class="visual-panel">
+          <div class="visual-placeholder">Realtime analytics, reports, and exports</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" class="section cta-section">
+      <div class="container cta-inner">
+        <div>
+          <h3>Join the FoodRescue pilot</h3>
+          <p>Partner with us to cut waste 30–50%, gain tax benefits, and feed your community.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn secondary" href="/login.html">Request access</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔹 Privacy Section -->
+    <section id="privacy" class="section muted">
+      <div class="container">
+        <h2>Data Privacy</h2>
+        <p>Your privacy is important to us. FoodRescue AI only collects the minimum data required to provide our services, such as:</p>
+        <ul>
+          <li>Account information (name, email, contact number)</li>
+          <li>Location details (for food pickup & delivery matching)</li>
+          <li>Messages or queries sent through WhatsApp or contact forms</li>
+        </ul>
+        <p>We do <strong>not sell</strong> your personal data. Information is only used to:</p>
+        <ul>
+          <li>Connect donors with recipients efficiently</li>
+          <li>Optimize routes and reduce waste</li>
+          <li>Provide analytics and improve services</li>
+        </ul>
+        <p>You can request data deletion or correction anytime by contacting us at 
+           <a href="mailto:support@foodrescue.ai">support@foodrescue.ai</a>.</p>
+        <a href="privacy.html" class="btn secondary">Read Full Privacy Policy</a>
+      </div>
+    </section>
+  </main>
+
+ <footer class="site-footer">
+  <div id="map" style="height: 350px; border-radius: 12px; margin-top:20px;"></div>
+  <script>
+    var map = L.map('map').setView([37.7749, -122.4194], 13); // San Francisco
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+    L.marker([37.7749, -122.4194]).addTo(map)
+      .bindPopup('Our Office Location')
+      .openPopup();
+  </script>
+
+  <div class="container footer-grid">
+    <div class="brand-info">
+      <strong>FoodRescue AI</strong>
+      <p>Predict, match, and move surplus food to communities in need while cutting waste and emissions.</p>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="/#features">Features</a>
+      <a href="/#impact">Impact</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+
+    <div class="contact">
+      <a href="contact.html" style="text-decoration: none; color: azure;">
+        <p>Contact Us</p>
+      </a>
+      <p>HQ: Global • Remote-first</p>
+      <!-- WhatsApp chat link under Contact -->
+      <a href="https://wa.me/917983466710" target="_blank" 
+         style="color: #25D366; text-decoration: none; display: inline-flex; align-items: center; margin-top: 5px;">
+        <i class="fa-brands fa-whatsapp" style="margin-right: 6px; font-size: 1.2em;"></i> Chat with us
+      </a>
+    </div>
+  </div>
+
+  <div class="copyright">© <span id="year"></span> FoodRescue AI. All rights reserved.</div>
+</footer>
+
+<script src="/Script.js"></script>
+</body>
+</html>

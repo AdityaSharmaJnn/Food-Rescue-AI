@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "created_at": "2025-01-15T12:00:00Z",
+    "description": "Combined data from ChatGPT search results and Google Maps API configuration",
+    "version": "1.0"
+  },
+  "chatgpt_search_data": {
+    "search_metadata": {
+      "id": "search_MJjKW8mR3ZGJsrY1pn9redbv",
+      "status": "Success",
+      "created_at": "2024-10-07T18:34:14Z",
+      "request_time_taken": 1.25,
+      "parsing_time_taken": 0.07,
+      "total_time_taken": 1.32,
+      "request_url": "https://www.google.com/search?q=chatgpt&oq=chatgpt&gl=us&hl=en&ie=UTF-8"
+    },
+    "search_information": {
+      "query_displayed": "chatgpt",
+      "total_results": 922000000,
+      "time_taken_displayed": 0.29,
+      "detected_location": "63114, Missouri"
+    },
+    "knowledge_graph": {
+      "title": "ChatGPT",
+      "type": "Software",
+      "description": "ChatGPT is a generative artificial intelligence chatbot developed by OpenAI. Launched in 2022 based on the GPT-3.5 large language model, it was later updated to use the GPT-4 architecture.",
+      "initial_release_date": "November 30, 2022",
+      "programming_language": "Python",
+      "developers": "OpenAI",
+      "engine": "GPT-4; GPT-4o; GPT-4o mini",
+      "license": "Proprietary",
+      "platform": "Cloud computing platforms",
+      "stable_release": "August 8, 2024; 59 days ago"
+    },
+    "top_organic_results": [
+      {
+        "position": 1,
+        "title": "ChatGPT",
+        "link": "https://openai.com/chatgpt/",
+        "source": "OpenAI",
+        "domain": "openai.com",
+        "snippet": "Type, talk, and use it your way. With ChatGPT, you can type or start a real-time voice conversation by tapping the soundwave icon in the mobile app."
+      },
+      {
+        "position": 2,
+        "title": "Introducing ChatGPT",
+        "link": "https://openai.com/index/chatgpt/",
+        "source": "OpenAI",
+        "domain": "openai.com",
+        "snippet": "ChatGPT is a sibling model to InstructGPT, which is trained to follow an instruction in a prompt and provide a detailed response.",
+        "date": "Nov 30, 2022"
+      },
+      {
+        "position": 3,
+        "title": "ChatGPT",
+        "link": "https://chatgpt.com/",
+        "source": "ChatGPT",
+        "domain": "chatgpt.com",
+        "snippet": "ChatGPT helps you get answers, find inspiration and be more productive. It is free to use and easy to try. Just ask and ChatGPT can help with writing, learning,"
+      }
+    ],
+    "related_searches": [
+      "ChatGPT login",
+      "ChatGPT free",
+      "ChatGPT 4",
+      "ChatGPT app",
+      "ChatGPT OpenAI",
+      "ChatGPT download",
+      "ChatGPT AI",
+      "ChatGPT free online"
+    ]
+  },
+  "google_maps_api": {
+    "configuration": {
+      "base_url": "https://maps.googleapis.com/maps/api",
+      "api_key_required": true,
+      "supported_endpoints": [
+        "geocode",
+        "places",
+        "directions",
+        "distance_matrix",
+        "elevation",
+        "timezone"
+      ],
+      "rate_limits": {
+        "requests_per_day": 40000,
+        "requests_per_minute": 100,
+        "queries_per_second": 50
+      }
+    },
+    "sample_geocoding_request": {
+      "method": "GET",
+      "endpoint": "/geocode/json",
+      "parameters": {
+        "address": "1600 Amphitheatre Parkway, Mountain View, CA",
+        "key": "YOUR_API_KEY_HERE"
+      },
+      "full_url": "https://maps.googleapis.com/maps/api/geocode/json?address=1600+Amphitheatre+Parkway,+Mountain+View,+CA&key=YOUR_API_KEY_HERE"
+    },
+    "sample_response": {
+      "results": [
+        {
+          "address_components": [
+            {
+              "long_name": "1600",
+              "short_name": "1600",
+              "types": ["street_number"]
+            },
+            {
+              "long_name": "Amphitheatre Parkway",
+              "short_name": "Amphitheatre Pkwy",
+              "types": ["route"]
+            },
+            {
+              "long_name": "Mountain View",
+              "short_name": "Mountain View",
+              "types": ["locality", "political"]
+            },
+            {
+              "long_name": "California",
+              "short_name": "CA",
+              "types": ["administrative_area_level_1", "political"]
+            },
+            {
+              "long_name": "United States",
+              "short_name": "US",
+              "types": ["country", "political"]
+            },
+            {
+              "long_name": "94043",
+              "short_name": "94043",
+              "types": ["postal_code"]
+            }
+          ],
+          "formatted_address": "1600 Amphitheatre Pkwy, Mountain View, CA 94043, USA",
+          "geometry": {
+            "location": {
+              "lat": 37.4224764,
+              "lng": -122.0842499
+            },
+            "location_type": "ROOFTOP",
+            "viewport": {
+              "northeast": {
+                "lat": 37.4238253802915,
+                "lng": -122.0829009197085
+              },
+              "southwest": {
+                "lat": 37.4211274197085,
+                "lng": -122.0855988802915
+              }
+            }
+          },
+          "place_id": "ChIJ2eUgeAK6j4ARbn5u_wAGqWA",
+          "plus_code": {
+            "compound_code": "CWC8+W5 Mountain View, CA, USA",
+            "global_code": "849VCWC8+W5"
+          },
+          "types": ["street_address"]
+        }
+      ],
+      "status": "OK"
+    },
+    "error_handling": {
+      "common_status_codes": {
+        "OK": "Request successful",
+        "ZERO_RESULTS": "No results found",
+        "OVER_QUERY_LIMIT": "API key quota exceeded",
+        "REQUEST_DENIED": "Request denied, check API key",
+        "INVALID_REQUEST": "Invalid request parameters",
+        "UNKNOWN_ERROR": "Server error, retry request"
+      }
+    }
+  },
+  "integration_example": {
+    "use_case": "Location-based AI assistant combining ChatGPT knowledge with Google Maps data",
+    "workflow": [
+      "1. User asks about a location or place",
+      "2. Extract location information from query",
+      "3. Use Google Maps API to get geographic data",
+      "4. Combine with ChatGPT search results for comprehensive information",
+      "5. Present unified response to user"
+    ],
+    "javascript_implementation": {
+      "function_name": "getCombinedLocationData",
+      "parameters": ["query", "location", "mapsApiKey"],
+      "returns": "Combined data object with search results and geographic information"
+    }
+  }
+}
